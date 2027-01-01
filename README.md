@@ -44,12 +44,14 @@ If you value security, simplicity and optimizations to the extreme, then this im
 # COMPARISON 🏁
 Below you find a comparison between this image and the most used or original one.
 
-| **image** | **size on disk** | **init default as** | **[distroless](https://github.com/11notes/RTFM/blob/main/linux/container/image/distroless.md)** | supported architectures
-| ---: | ---: | :---: | :---: | :---: |
-| 11notes/sabnzbd | 134MB | 1000:1000 | ❌ | amd64, arm64 |
-| home-operations/sabnzbd | 147MB | 65534:65533 | ❌ | amd64, arm64 |
-| linuxserver/sabnzbd | 202MB | 0:0 | ❌ | amd64, arm64 |
-| hotio/sabnzbd | 297MB | 0:0 | ❌ | amd64, arm64 |
+| **image** | **size on disk** | **init default as** | **[distroless](https://github.com/11notes/RTFM/blob/main/linux/container/image/distroless.md)** | supported architectures | total fixable CVEs<sup>*</sup> (critical/high/medium)
+| ---: | ---: | :---: | :---: | :---: | :--- |
+| 11notes/sabnzbd | 134MB | 1000:1000 | ❌ | amd64, arm64 | 0/0/0 |
+| home-operations/sabnzbd | 151MB | 65534:65533 | ❌ | amd64, arm64 | 0/0/0 |
+| linuxserver/sabnzbd | 202MB | 0:0 | ❌ | amd64, arm64 | 0/0/0 |
+| hotio/sabnzbd | 286MB | 0:0 | ❌ | amd64, arm64 | 0/0/0 |
+
+<sup>*</sup> *The numbers show the total amount of CVEs present in the image that would have a fix available but the fix was not applied. Not every CVE is dangerous for the end user of this image.*
 
 
 # VOLUMES 📁
@@ -68,7 +70,7 @@ x-lockdown: &lockdown
 
 services:
   sabnzbd:
-    image: "11notes/sabnzbd:5.2.0"
+    image: "11notes/sabnzbd:5.2.1"
     <<: *lockdown
     environment:
       TZ: "Europe/Zurich"
@@ -108,20 +110,20 @@ To find out how you can change the default UID/GID of this container image, cons
 # MAIN TAGS 🏷️
 These are the main tags for the image. There is also a tag for each commit and its shorthand sha256 value.
 
-* [5.2.0](https://hub.docker.com/r/11notes/sabnzbd/tags?name=5.2.0)
-* [5.2.0-unraid](https://hub.docker.com/r/11notes/sabnzbd/tags?name=5.2.0-unraid)
-* [5.2.0-nobody](https://hub.docker.com/r/11notes/sabnzbd/tags?name=5.2.0-nobody)
+* [5.2.1](https://hub.docker.com/r/11notes/sabnzbd/tags?name=5.2.1)
+* [5.2.1-unraid](https://hub.docker.com/r/11notes/sabnzbd/tags?name=5.2.1-unraid)
+* [5.2.1-nobody](https://hub.docker.com/r/11notes/sabnzbd/tags?name=5.2.1-nobody)
 
 ### There is no latest tag, what am I supposed to do about updates?
-It is my opinion that the ```:latest``` tag is a bad habbit and should not be used at all. Many developers introduce **breaking changes** in new releases. This would messed up everything for people who use ```:latest```. If you don’t want to change the tag to the latest [semver](https://semver.org/), simply use the short versions of [semver](https://semver.org/). Instead of using ```:5.2.0``` you can use ```:5``` or ```:5.2```. Since on each new version these tags are updated to the latest version of the software, using them is identical to using ```:latest``` but at least fixed to a major or minor version. Which in theory should not introduce breaking changes.
+It is my opinion that the ```:latest``` tag is a bad habbit and should not be used at all. Many developers introduce **breaking changes** in new releases. This would messed up everything for people who use ```:latest```. If you don’t want to change the tag to the latest [semver](https://semver.org/), simply use the short versions of [semver](https://semver.org/). Instead of using ```:5.2.1``` you can use ```:5``` or ```:5.2```. Since on each new version these tags are updated to the latest version of the software, using them is identical to using ```:latest``` but at least fixed to a major or minor version. Which in theory should not introduce breaking changes.
 
 If you still insist on having the bleeding edge release of this app, simply use the ```:rolling``` tag, but be warned! You will get the latest version of the app instantly, regardless of breaking changes or security issues or what so ever. You do this at your own risk!
 
 # REGISTRIES ☁️
 ```
-docker pull 11notes/sabnzbd:5.2.0
-docker pull ghcr.io/11notes/sabnzbd:5.2.0
-docker pull quay.io/11notes/sabnzbd:5.2.0
+docker pull 11notes/sabnzbd:5.2.1
+docker pull ghcr.io/11notes/sabnzbd:5.2.1
+docker pull quay.io/11notes/sabnzbd:5.2.1
 ```
 
 # UNRAID VERSION 🟠
@@ -152,4 +154,4 @@ This image supports nobody by default. Simply add **-nobody** to any tag and the
 # ElevenNotes™️
 This image is provided to you at your own risk. Always make backups before updating an image to a different version. Check the [releases](https://github.com/11notes/docker-sabnzbd/releases) for breaking changes. If you have any problems with using this image simply raise an [issue](https://github.com/11notes/docker-sabnzbd/issues), thanks. If you have a question or inputs please create a new [discussion](https://github.com/11notes/docker-sabnzbd/discussions) instead of an issue. You can find all my other repositories on [github](https://github.com/11notes?tab=repositories).
 
-*created 15.12.2026, 06:05:27 (CET)*
+*created 01.01.2027, 06:04:45 (CET)*
